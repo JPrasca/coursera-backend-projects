@@ -26,6 +26,20 @@ El repositorio está dividido en carpetas correspondientes a cada etapa o curso 
   - Manejo global de excepciones (`try-catch`).
   - Optimización de consultas y buenas prácticas de desarrollo de APIs.
 
+### 4. [Integración de Bases de Datos](./04-db-integration)
+- **Proyectos:** `CRUDWithMySQL` y modelado `HRDbContext` (`CompanyApi`)
+- **Descripción:** Integración de bases de datos relacionales con **Entity Framework Core**:
+  - **CRUDWithMySQL:** Aplicación de consola con EF Core, proveedor `Pomelo.EntityFrameworkCore.MySql`, migraciones (`InitialCreate`) y contenedor MySQL 8.0 mediante `docker-compose.yml`.
+  - **HRDbContext (`CompanyApi`):** Modelado de entidades relacionadas (`Employee` y `Department`), configuración Fluent API (`DeleteBehavior.Restrict`) y *seed data* para SQLite.
+  - Guía de referencia para entornos locales con Docker y EF Core CLI ([`KI_DOCKER_EFCORE.md`](./04-db-integration/KI_DOCKER_EFCORE.md)).
+
+### 5. [Seguridad y Autenticación](./05-auth-security)
+- **Proyecto:** `SafeVault` (API Web Segura + Suite de Pruebas NUnit)
+- **Descripción:** Proyecto Capstone enfocado en seguridad en **ASP.NET Core** y **SQLite**. Implementa:
+  - Validación estricta por lista blanca, codificación HTML y prevención de **SQL Injection** mediante consultas parametrizadas.
+  - Autenticación con hashing **BCrypt** y tokens **JWT**, más autorización basada en roles (**RBAC**: `admin` / `user`) y protección anti-IDOR.
+  - Mitigación de **XSS**, cabeceras de seguridad (`Content-Security-Policy`) y pruebas automatizadas de seguridad con **NUnit**.
+
 ## 🛠️ Tecnologías y Herramientas utilizadas
 
 - **Lenguaje:** C#

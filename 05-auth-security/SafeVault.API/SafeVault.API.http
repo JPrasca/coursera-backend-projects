@@ -1,0 +1,43 @@
+@SafeVault_HostAddress = http://localhost:5000
+
+### 1. Envío seguro de formulario (Actividad 1)
+POST {{SafeVault_HostAddress}}/submit
+Content-Type: application/json
+
+{
+  "username": "jprasca",
+  "email": "jprasca@example.com"
+}
+
+### 2. Intento de XSS bloqueado
+POST {{SafeVault_HostAddress}}/submit
+Content-Type: application/json
+
+{
+  "username": "<script>alert('xss')</script>",
+  "email": "attacker@example.com"
+}
+
+### 3. Registro completo con contraseña fuerte (Actividad 2)
+POST {{SafeVault_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "alice_user",
+  "email": "alice@example.com",
+  "password": "UserSafe!2026"
+}
+
+### 4. Login (reemplaza el token retornado en @token)
+POST {{SafeVault_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "safevault_admin",
+  "password": "AdminSafe!2026"
+}
+
+### 5. Panel de administración (requiere rol admin)
+@token = REEMPLAZAR_CON_JWT
+GET {{SafeVault_HostAddress}}/api/admin/dashboard
+Authorization: Bearer {{token}}

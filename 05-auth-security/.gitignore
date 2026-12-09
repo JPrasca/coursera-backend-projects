@@ -1,0 +1,4 @@
+# Bases de datos locales SQLite generadas al ejecutar SafeVault.API
+*.db
+*.db-shm
+*.db-wal

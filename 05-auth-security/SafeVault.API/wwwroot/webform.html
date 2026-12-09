@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeVault - Formulario Seguro</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 640px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        label {
+            display: block;
+            margin-top: 0.75rem;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 1rem;
+            padding: 0.6rem 1.2rem;
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0.75rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>SafeVault</h1>
+    <p>Formulario web seguro con validación estricta, prevención de SQL Injection y protección contra XSS.</p>
+
+    <section class="card">
+        <h2>Actividad 1: Registro rápido (<code>/submit</code>)</h2>
+        <!-- webform.html -->
+        <form id="safeVaultForm" action="/submit" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]{3,50}">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required maxlength="100">
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Resultado</h2>
+        <pre id="output">Envía el formulario para verificar la respuesta segura.</pre>
+    </section>
+
+    <script src="/app.js"></script>
+</body>
+</html>
