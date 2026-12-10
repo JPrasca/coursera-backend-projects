@@ -48,6 +48,15 @@ El repositorio está dividido en carpetas correspondientes a cada etapa o curso 
   - **Optimización de Aplicación:** Eliminación de consultas N+1 mediante carga por lotes (`AsNoTracking` + `Dictionary`) y reducción de E/S con `StringBuilder`.
   - **Depuración y Estabilidad:** Validación defensiva de casos extremos, transacciones atómicas, manejo estructurado de excepciones y pruebas automatizadas con **NUnit**.
 
+### 7. [Estructuras de Datos y Algoritmos](./07-algorithms)
+- **Proyecto:** `TaskFlow` (Programador de tareas optimizado + Suite de Pruebas NUnit)
+- **Descripción:** Proyecto final de optimización algorítmica en **.NET 10**, comparando cada componente antes y después:
+  - **Árbol AVL** auto-balanceado: búsqueda, inserción y eliminación O(log n) garantizadas y consultas por rango.
+  - **Cola de prioridad** con montículo binario (O(log n), heapify O(n), orden FIFO estable ante empates) en lugar de re-ordenar una lista en cada inserción.
+  - **Ordenamiento** de Bubble Sort O(n²) a Merge Sort híbrido O(n log n) estable.
+  - **Ejecutor de tareas depurado**: asíncrono, con aislamiento de errores, reintentos, timeouts, cancelación y logging estructurado (`ILogger`).
+  - [Informe de rendimiento](./07-algorithms/docs/INFORME_RENDIMIENTO.md) con mediciones (hasta ~3 950x en la cola de prioridad) y [reflexión sobre la contribución del LLM](./07-algorithms/docs/REFLEXION_LLM.md).
+
 ## 🛠️ Tecnologías y Herramientas utilizadas
 
 - **Lenguaje:** C#

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaskFlow.App/TaskFlow.App.csproj" />
+  <Project Path="TaskFlow.Tests/TaskFlow.Tests.csproj" />
+</Solution>
