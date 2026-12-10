@@ -40,6 +40,14 @@ El repositorio está dividido en carpetas correspondientes a cada etapa o curso 
   - Autenticación con hashing **BCrypt** y tokens **JWT**, más autorización basada en roles (**RBAC**: `admin` / `user`) y protección anti-IDOR.
   - Mitigación de **XSS**, cabeceras de seguridad (`Content-Security-Policy`) y pruebas automatizadas de seguridad con **NUnit**.
 
+### 6. [Optimización del Rendimiento y Escalabilidad](./06-performance-optimization)
+- **Proyecto:** `WarehouseX` (Optimización SQL, EF Core y Suite de Pruebas NUnit)
+- **Descripción:** Proyecto final de tuning y depuración sobre **SQLite** y **Entity Framework Core (.NET 10)**. Incluye:
+  - **Estrategia de Optimización:** Diagnóstico de cuellos de botella en SQL, aplicación, depuración y monitoreo continuo.
+  - **Optimización SQL:** Índices cubrientes (`IX_Products_Category_ProductID_ProductName`, `IX_Orders_ProductID_Quantity`), consulta revisada con CTE y verificación de planes con `EXPLAIN QUERY PLAN`.
+  - **Optimización de Aplicación:** Eliminación de consultas N+1 mediante carga por lotes (`AsNoTracking` + `Dictionary`) y reducción de E/S con `StringBuilder`.
+  - **Depuración y Estabilidad:** Validación defensiva de casos extremos, transacciones atómicas, manejo estructurado de excepciones y pruebas automatizadas con **NUnit**.
+
 ## 🛠️ Tecnologías y Herramientas utilizadas
 
 - **Lenguaje:** C#
