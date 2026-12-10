@@ -44,8 +44,12 @@ builder.Services
     .AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
     .Configure<IConfiguration>((options, configuration) =>
     {
-        var jwtKey = configuration["Jwt:Key"]
-            ?? throw new InvalidOperationException("La configuración 'Jwt:Key' es obligatoria.");
+        var jwtKey = configuration["Jwt:Key"];
+        if (string.IsNullOrWhiteSpace(jwtKey))
+        {
+            throw new InvalidOperationException(
+                "La configuración 'Jwt:Key' es obligatoria. Defínela con 'dotnet user-secrets' o con la variable de entorno Jwt__Key.");
+        }
         var jwtIssuer = configuration["Jwt:Issuer"] ?? "SafeVault.API";
         var jwtAudience = configuration["Jwt:Audience"] ?? "SafeVault.Clients";
 
@@ -76,7 +80,12 @@ using (var scope = app.Services.CreateScope())
     {
         var adminUsername = app.Configuration["SeedAdmin:Username"] ?? "safevault_admin";
         var adminEmail = app.Configuration["SeedAdmin:Email"] ?? "admin@safevault.local";
-        var adminPassword = app.Configuration["SeedAdmin:Password"] ?? "AdminSafe!2026";
+        var adminPassword = app.Configuration["SeedAdmin:Password"];
+        if (string.IsNullOrWhiteSpace(adminPassword))
+        {
+            throw new InvalidOperationException(
+                "SeedAdmin está habilitado pero 'SeedAdmin:Password' no está configurada. Defínela con 'dotnet user-secrets' o con la variable de entorno SeedAdmin__Password.");
+        }
 
         if (await repository.GetUserByUsernameAsync(adminUsername) is null)
         {

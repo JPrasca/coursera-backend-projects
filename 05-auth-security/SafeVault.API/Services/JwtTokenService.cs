@@ -18,8 +18,11 @@ public class JwtTokenService(IConfiguration configuration) : IJwtTokenService
 {
     public (string Token, DateTime ExpiresAt) GenerateToken(User user)
     {
-        var key = configuration["Jwt:Key"]
-            ?? throw new InvalidOperationException("La clave JWT (Jwt:Key) no está configurada.");
+        var key = configuration["Jwt:Key"];
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            throw new InvalidOperationException("La clave JWT (Jwt:Key) no está configurada.");
+        }
         var issuer = configuration["Jwt:Issuer"] ?? "SafeVault.API";
         var audience = configuration["Jwt:Audience"] ?? "SafeVault.Clients";
         var lifetimeMinutes = int.TryParse(configuration["Jwt:ExpiresMinutes"], out var mins) ? mins : 60;

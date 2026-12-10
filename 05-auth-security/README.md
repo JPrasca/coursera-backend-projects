@@ -58,7 +58,21 @@ Integra las tres actividades del módulo:
 | `GET` | `/api/admin/users/search?query=...` | `admin` | Búsqueda parametrizada con bloqueo de patrones SQLi/XSS |
 | `PUT` | `/api/admin/users/{id}/role` | `admin` | Actualiza el rol (`admin` o `user`) de un usuario |
 
-> **Usuario administrador inicial (solo desarrollo):** `safevault_admin` / `AdminSafe!2026` (configurado en `appsettings.json` bajo `SeedAdmin`). En producción, reemplaza `Jwt:Key` y credenciales mediante variables de entorno o `dotnet user-secrets`.
+> **Usuario administrador inicial (solo desarrollo):** `safevault_admin` / `AdminSafe!2026` (configurado en `appsettings.Development.json` bajo `SeedAdmin`).
+
+### 🔐 Gestión de secretos
+
+- `appsettings.json` (configuración base / producción) **no contiene secretos**: `Jwt:Key` y `SeedAdmin:Password` están vacíos.
+- `appsettings.Development.json` contiene valores **ficticios de demostración** para que `dotnet run` funcione sin pasos extra en el entorno `Development` (el que usa `launchSettings.json`).
+- Si `Jwt:Key` o `SeedAdmin:Password` no están configurados, la aplicación falla con un error explícito en lugar de usar valores por defecto.
+- Para usar valores propios en desarrollo, sobrescríbelos con `dotnet user-secrets` (tienen prioridad sobre `appsettings.Development.json`):
+  ```bash
+  cd 05-auth-security/SafeVault.API
+  dotnet user-secrets init
+  dotnet user-secrets set "Jwt:Key" "<clave-de-al-menos-32-caracteres>"
+  dotnet user-secrets set "SeedAdmin:Password" "<contraseña-segura>"
+  ```
+- En cualquier otro entorno (p. ej. producción), defínelos con variables de entorno: `Jwt__Key` y `SeedAdmin__Password`.
 
 ## ⚙️ Cómo ejecutar y probar
 
