@@ -57,6 +57,14 @@ El repositorio está dividido en carpetas correspondientes a cada etapa o curso 
   - **Ejecutor de tareas depurado**: asíncrono, con aislamiento de errores, reintentos, timeouts, cancelación y logging estructurado (`ILogger`).
   - [Informe de rendimiento](./07-algorithms/docs/INFORME_RENDIMIENTO.md) con mediciones (hasta ~3 950x en la cola de prioridad) y [reflexión sobre la contribución del LLM](./07-algorithms/docs/REFLEXION_LLM.md).
 
+### 8. [Despliegue y DevOps](./08-deployment-devops)
+- **Proyecto:** `OrderFlow` (API REST de Gestión de Pedidos + Suite NUnit + Docker / CI)
+- **Descripción:** Proyecto Capstone final en **.NET 10**, **ASP.NET Core** y **Entity Framework Core (SQLite)**. Implementa:
+  - **Seguridad y RBAC:** Hashing **BCrypt**, autenticación **JWT**, roles (`Admin` / `Customer`), protección **anti-IDOR**, validación de entrada, sanitización anti-XSS y cabeceras HTTP de seguridad.
+  - **Estado y Transacciones:** Carrito persistente entre sesiones, creación atómica de pedidos con descuento/restauración de inventario y máquina de estados (`Pending` → `Confirmed` → `Shipped` / `Cancelled`).
+  - **Rendimiento:** Caché en memoria (`IMemoryCache`) con invalidación en O(1) por versión, consultas `AsNoTracking()`, proyecciones a DTO e índices compuestos.
+  - **DevOps:** Endpoint `/health`, `Dockerfile` multi-stage, `docker-compose.yml`, flujo CI en GitHub Actions y 12 pruebas de integración con **NUnit**.
+
 ## 🛠️ Tecnologías y Herramientas utilizadas
 
 - **Lenguaje:** C#

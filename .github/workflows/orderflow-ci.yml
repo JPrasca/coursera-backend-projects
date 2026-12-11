@@ -1,0 +1,37 @@
+name: OrderFlow CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '08-deployment-devops/**'
+      - '.github/workflows/orderflow-ci.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '08-deployment-devops/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 08-deployment-devops
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore OrderFlow.slnx
+
+      - name: Build solution (Release)
+        run: dotnet build OrderFlow.slnx --configuration Release --no-restore
+
+      - name: Run NUnit tests
+        run: dotnet test OrderFlow.slnx --configuration Release --no-build --verbosity normal

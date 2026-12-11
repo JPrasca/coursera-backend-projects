@@ -1,0 +1,51 @@
+@Host = http://localhost:5080
+@Token = REEMPLAZAR_CON_JWT
+
+### 1. Health Check
+GET {{Host}}/health
+
+### 2. Registrar cliente
+POST {{Host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "cliente_demo",
+  "email": "cliente@orderflow.local",
+  "password": "PasswordSegura123!"
+}
+
+### 3. Iniciar sesión
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "usernameOrEmail": "cliente_demo",
+  "password": "PasswordSegura123!"
+}
+
+### 4. Consultar catálogo (con caché en memoria)
+GET {{Host}}/api/products?page=1&pageSize=10
+
+### 5. Guardar producto en carrito persistente (sesión)
+PUT {{Host}}/api/cart/items
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 6. Confirmar carrito como pedido
+POST {{Host}}/api/orders/checkout
+Authorization: Bearer {{Token}}
+Content-Type: application/json
+
+{
+  "shippingAddress": "Av. Principal 123, Piso 4",
+  "notes": "Entregar en horario laboral"
+}
+
+### 7. Listar mis pedidos
+GET {{Host}}/api/orders
+Authorization: Bearer {{Token}}
